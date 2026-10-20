@@ -2,6 +2,7 @@
 import { CartContext } from "../context/cartcontext";
 import { useContext } from "react";
 import Button from "../../../shared/components/buttons/button";
+import { formatPrice } from "../../../utils/formatters";
 const Cart = () => {
   const {items , removeFromCart}=useContext(CartContext)
 
@@ -22,6 +23,9 @@ const Cart = () => {
             <img
               src={product.image}
               alt={product.name}
+              onError={(e) => {
+                e.currentTarget.src = `${import.meta.env.BASE_URL}digikala-logo.svg`;
+              }}
               className="w-full h-auto max-h-48 object-contain"
             />
           </div>
@@ -34,7 +38,7 @@ const Cart = () => {
             </div>
             <div className="flex flex-row md:flex-col items-center justify-between md:items-end gap-3">
               <span className="text-xl font-bold text-red-600 whitespace-nowrap">
-                {product.price?.toLocaleString()} تومان
+                {formatPrice(product.price)} تومان
               </span>
               <Button
                 variant="ghost"
@@ -64,7 +68,7 @@ const Cart = () => {
           <div className="text-center sm:text-right">
             <p className="text-gray-600 text-sm">جمع کل</p>
             <p className="text-2xl font-bold text-gray-800">
-              {items.reduce((total, item) => total + (item.price || 0), 0).toLocaleString()} تومان
+              {formatPrice(items.reduce((total, item) => total + (item.price || 0), 0))} تومان
             </p>
           </div>
           <Button

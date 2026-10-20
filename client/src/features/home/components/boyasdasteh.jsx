@@ -1,33 +1,53 @@
+import { Link } from "react-router-dom";
+import { ROUTES } from "../../../constants/routes";
 
-export default function Boyasdasteh(){
+const HOME_CATEGORIES = [
+  { slug: "home", title: "خانه و آشپزخانه", image: "./home.jpg" },
+  { slug: "mobile", title: "موبایل و تبلت", image: "./mobile.jpg" },
+  { slug: "poushak", title: "مد و پوشاک", image: "./pushak.png" },
+  { slug: "cleener", title: "آرایشی و بهداشتی", image: "./clener.png" },
+  { slug: "laptop", title: "لپ‌تاپ", image: "./laptap.jpg" },
+  { slug: "super", title: "سوپرمارکت", image: "./super.png" },
+];
 
-    return(
-            <div className="mt-2 grid grid-cols-3 md:grid-rows-2 grid-rows-3 grid-rows-[auto,1fr,1fr]   md:grid-cols-6 ">
-                <p className="col-span-3 md:col-span-7 flex items-center justify-center ">خرید براساس دسته&zwnj;بندی</p>
-                <div className="p-5 cursor-pointer">
-                    <img className="max-h-[110px]" src="./home.jpg" alt="" />
-                    <p className="text-xs lg:pr-[20%]  md:text-sm">خانه و زندگی</p>
-                </div>
-                <div className="p-5 cursor-pointer">
-                    <img className="max-h-[110px]" src="./mobile.jpg" alt="" />
-                    <p className="text-xs lg:pr-[20%]  md:text-sm">موبایل</p>
-                </div>
-                <div className="p-5 cursor-pointer">
-                    <img className="max-h-[110px]" src="./pushak.png" alt="" />
-                    <p className="text-xs lg:pr-[20%]  md:text-sm">پوشاک</p>
-                </div>
-                <div className="p-5 cursor-pointer">
-                    <img className="max-h-[110px]" src="./clener.png" alt="" />
-                    <p className="text-xs lg:pr-[20%]  md:text-sm">ارایشی و بهداشتی</p>
-                </div>
-                <div className="p-5 cursor-pointer">
-                    <img className="max-h-[110px]" src="./laptap.jpg" alt="" />
-                    <p className="text-xs lg:pr-[20%]  md:text-sm">لپتاب</p>
-                </div>
-                <div className="p-5 cursor-pointer">
-                    <img className="max-h-[110px]" src="./super.png" alt="" />
-                    <p className="text-xs lg:pr-[20%]  md:text-sm">سوپر مارکت</p>
-                </div>
+export default function Boyasdasteh() {
+  return (
+    <section className="my-10 px-2 sm:px-4">
+      <div className="flex items-center justify-between mb-6 pb-2 border-b border-slate-200">
+        <h2 className="text-base sm:text-lg font-bold text-slate-800">
+          خرید بر اساس دسته‌بندی
+        </h2>
+        <Link
+          to={ROUTES.CATEGORIES}
+          className="text-xs font-semibold text-red-600 hover:text-red-700 transition-colors"
+        >
+          مشاهده همه دسته‌ها &larr;
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+        {HOME_CATEGORIES.map((cat) => (
+          <Link
+            key={cat.slug}
+            to={ROUTES.CATEGORY(cat.slug)}
+            className="group flex flex-col items-center justify-between p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-red-200 transition-all duration-300"
+          >
+            <div className="h-24 w-24 flex items-center justify-center p-2 rounded-xl bg-slate-50 group-hover:bg-red-50/50 transition-colors">
+              <img
+                className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-110"
+                src={cat.image}
+                alt={cat.title}
+                onError={(e) => {
+                  e.currentTarget.src = `${import.meta.env.BASE_URL}digikala-logo.svg`;
+                }}
+              />
             </div>
-    )
+            <p className="mt-3 text-xs font-bold text-slate-700 text-center group-hover:text-red-600 transition-colors">
+              {cat.title}
+            </p>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
 }

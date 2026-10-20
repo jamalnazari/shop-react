@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faChevronRight, faChevronLeft } from "@fortawesome/free-solid-svg-icons"
 import { Link } from "react-router-dom"
 import Button from "../../../shared/components/buttons/button"
+import { formatPrice } from "../../../utils/formatters"
 
 export default function SliderProducts({ data }) {
     const scrollref = useRef(null)
@@ -77,24 +78,27 @@ export default function SliderProducts({ data }) {
                         <img 
                             className="h-[40%] absolute rounded object-contain" 
                             src={product.image} 
-                            alt={product.name} 
+                            alt={product.name}
+                            onError={(e) => {
+                                e.currentTarget.src = `${import.meta.env.BASE_URL}digikala-logo.svg`;
+                            }}
                         />
                         
-                        <p className="w-[20px] bg-red-600 rounded-full text-white text-xs p-1 
-                            absolute left-[70%] bottom-[15%] h-[20px] flex items-center justify-center">
-                            4%
+                        <p className="w-[24px] bg-red-600 rounded-full text-white text-[10px] font-bold p-1 
+                            absolute left-[65%] bottom-[15%] h-[24px] flex items-center justify-center shadow-sm">
+                            ۴٪
                         </p>
                         
-                        <p className="text-xs absolute top-[40%] text-end text-slate-500 line-clamp-2">
-                            {product.description}
+                        <p className="text-xs absolute top-[40%] text-end text-slate-600 line-clamp-2 px-1">
+                            {product.name}
                         </p>
                         
-                        <p className="absolute text-xs text-slate-400 line-through bottom-[15%]">
-                            {product.price}
-                            </p>
+                        <p className="absolute text-[11px] text-slate-400 line-through bottom-[15%]">
+                            {formatPrice(product.price)}
+                        </p>
                         
-                        <p className="absolute text-center text-xs text-slate-900 bottom-[3%]">
-                            {Math.floor(product.price - product.price * 0.04)} تومان
+                        <p className="absolute text-center text-xs font-bold text-slate-900 bottom-[3%]">
+                            {formatPrice(Math.floor(product.price - product.price * 0.04))} تومان
                         </p>
                     </Link>
                 ))}

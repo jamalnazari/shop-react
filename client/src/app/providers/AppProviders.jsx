@@ -1,5 +1,5 @@
 import { BrowserRouter as Router } from "react-router-dom";
-import CartProvider from "../../features/cart/context/CartContext";
+import CartProvider from "../../features/cart/context/cartcontext";
 import { ProductsProvider } from "../../context/ProductsContext";
 import { AuthProvider } from "../../context/AuthContext";
 
