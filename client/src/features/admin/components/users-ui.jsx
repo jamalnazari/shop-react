@@ -8,7 +8,6 @@ import {
   faShieldHalved,
   faUserCheck,
   faRotateRight,
-  faClock,
 } from "@fortawesome/free-solid-svg-icons";
 import { userService } from "../../../api/userService";
 import Button from "../../../shared/components/buttons/button";

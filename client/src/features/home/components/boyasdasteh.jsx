@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 import { ROUTES } from "../../../constants/routes";
 
 const HOME_CATEGORIES = [
-  { slug: "home", title: "خانه و آشپزخانه", image: "./home.jpg" },
-  { slug: "mobile", title: "موبایل و تبلت", image: "./mobile.jpg" },
-  { slug: "poushak", title: "مد و پوشاک", image: "./pushak.png" },
-  { slug: "cleener", title: "آرایشی و بهداشتی", image: "./clener.png" },
-  { slug: "laptop", title: "لپ‌تاپ", image: "./laptap.jpg" },
-  { slug: "super", title: "سوپرمارکت", image: "./super.png" },
+  { slug: "home", title: "خانه و آشپزخانه", image: `${import.meta.env.BASE_URL}home.jpg` },
+  { slug: "mobile", title: "موبایل و تبلت", image: `${import.meta.env.BASE_URL}mobile.jpg` },
+  { slug: "poushak", title: "مد و پوشاک", image: `${import.meta.env.BASE_URL}pushak.png` },
+  { slug: "cleener", title: "آرایشی و بهداشتی", image: `${import.meta.env.BASE_URL}clener.png` },
+  { slug: "laptop", title: "لپ‌تاپ", image: `${import.meta.env.BASE_URL}laptap.jpg` },
+  { slug: "super", title: "سوپرمارکت", image: `${import.meta.env.BASE_URL}super.png` },
 ];
 
 export default function Boyasdasteh() {

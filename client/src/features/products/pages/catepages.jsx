@@ -17,6 +17,9 @@ const CATEGORY_NAMES = {
   mobile: "گوشی موبایل",
   laptop: "لپ‌تاپ",
   poushak: "پوشاک و مد",
+  super: "سوپرمارکت",
+  cleener: "آرایشی و بهداشتی",
+  home: "خانه و آشپزخانه",
   digital: "کالای دیجیتال",
 };
 
@@ -137,12 +140,12 @@ export default function CategoryPage() {
                 className="group flex flex-col justify-between bg-white rounded-2xl border border-slate-200 p-4 shadow-sm hover:shadow-md transition-all duration-300"
               >
                 <Link
-                  to={`/shop-react/product/${product.id}`}
+                  to={ROUTES.PRODUCT(product.id)}
                   className="flex flex-col items-center"
                 >
                   <div className="relative w-full aspect-square bg-slate-50 rounded-xl p-4 flex items-center justify-center overflow-hidden">
                     <img
-                      src={product.image}
+                      src={product.image || `${import.meta.env.BASE_URL}digikala-logo.svg`}
                       alt={product.name}
                       onError={(e) => {
                         e.currentTarget.src = `${import.meta.env.BASE_URL}digikala-logo.svg`;

@@ -1,7 +1,12 @@
 import uuid
+from pathlib import Path
 from typing import List, Optional
+from app.config import settings
 from app.database import db
 from app.models.product import ProductCreate, ProductUpdate
+
+IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif"}
+
 
 class ProductService:
     @staticmethod
@@ -38,9 +43,11 @@ class ProductService:
         product_dict["id"] = uuid.uuid4().hex[:11]
 
         # تبدیل نام عکس نسبی به آدرس کامل
-        if product_dict["image"] and not product_dict["image"].startswith("http"):
-            img_name = product_dict["image"].replace(".png", "")
-            product_dict["image"] = f"http://localhost:3001/{product_dict['category']}/{img_name}.png"
+        raw_image = (product_dict.get("image") or "").strip()
+        if raw_image and not raw_image.startswith(("http://", "https://")):
+            suffix = Path(raw_image).suffix.lower()
+            img_filename = raw_image if suffix in IMAGE_EXTENSIONS else f"{raw_image}.png"
+            product_dict["image"] = f"{settings.PUBLIC_BASE_URL}/{product_dict['category']}/{img_filename}"
 
         products.append(product_dict)
         data["products"] = products
@@ -74,5 +81,6 @@ class ProductService:
         data["products"] = products
         db.save(data)
         return True
+
 
 product_service = ProductService()

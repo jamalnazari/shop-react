@@ -69,7 +69,7 @@
       "price": 253000000,
       "description": "گوشی مدل سامسونگ S25 ultra ",
       "category": "mobile",
-      "image": "http://localhost:3001/mobile/S25ultra.png",
+      "image": "http://localhost:3001/mobile/s25ultra.png",
       "id": "YD80AfO84Xw"
     },
     {
@@ -190,6 +190,5 @@
       "id": "3",
       "phone": "09248736298"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

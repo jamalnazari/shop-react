@@ -8,7 +8,7 @@ import {
 } from "react";
 import { productService } from "../api/productService";
 
-const ProductsContext = createContext(null);
+export const ProductsContext = createContext(null);
 
 export function ProductsProvider({ children }) {
   const [products, setProducts] = useState([]);

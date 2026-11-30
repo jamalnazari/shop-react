@@ -4,6 +4,7 @@ import { faChevronRight, faChevronLeft } from "@fortawesome/free-solid-svg-icons
 import { Link } from "react-router-dom"
 import Button from "../../../shared/components/buttons/button"
 import { formatPrice } from "../../../utils/formatters"
+import { ROUTES } from "../../../constants/routes"
 
 export default function SliderProducts({ data }) {
     const scrollref = useRef(null)
@@ -27,13 +28,13 @@ export default function SliderProducts({ data }) {
             
             {/* موبایل - تصویر بالایی */}
             <div className="w-full d-none h-[40px] flex justify-end pr-5 items-center">
-                <img className="w-[30%]" src="./Amazing-mobile.svg" alt="" />
+                <img className="w-[30%]" src={`${import.meta.env.BASE_URL}Amazing-mobile.svg`} alt="" />
             </div>
 
             {/* دسکتاپ - تصاویر کناری */}
             <div className="w-[15%] hidden lg:flex flex-col justify-center items-center">
-                <img src="./Amazings.svg" alt="" />
-                <img src="./Amazing.svg" alt="" />
+                <img src={`${import.meta.env.BASE_URL}Amazings.svg`} alt="" />
+                <img src={`${import.meta.env.BASE_URL}Amazing.svg`} alt="" />
             </div>
 
             {/* دکمه قبلی - فقط در دسکتاپ */}
@@ -70,14 +71,14 @@ export default function SliderProducts({ data }) {
                     [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']"
             >
                 {data.map((product) => (
-                    <Link  to={`/shop-react/product/${product.id}`}
+                    <Link  to={ROUTES.PRODUCT(product.id)}
                         key={product.id} 
                         className="bg-white relative mx-[1px] cursor-pointer 
                             min-w-[28%] md:min-w-[20%] lg:min-w-[15%] h-[100%]"
                     >
                         <img 
                             className="h-[40%] absolute rounded object-contain" 
-                            src={product.image} 
+                            src={product.image || `${import.meta.env.BASE_URL}digikala-logo.svg`} 
                             alt={product.name}
                             onError={(e) => {
                                 e.currentTarget.src = `${import.meta.env.BASE_URL}digikala-logo.svg`;

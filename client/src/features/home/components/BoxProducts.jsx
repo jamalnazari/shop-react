@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import { formatPrice } from "../../../utils/formatters";
+import { ROUTES } from "../../../constants/routes";
+
+const fallbackLogo = `${import.meta.env.BASE_URL}digikala-logo.svg`;
 
 export default function BoxProducts({ data }) {
   if (!data || data.length === 0) return null;
@@ -18,17 +21,17 @@ export default function BoxProducts({ data }) {
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
         {data.map((product) => (
           <Link
-            to={`/shop-react/product/${product.id}`}
+            to={ROUTES.PRODUCT(product.id)}
             key={product.id}
             className="group flex flex-col justify-between p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-slate-300 transition-all duration-300"
           >
             <div className="w-full aspect-square flex items-center justify-center p-3 rounded-xl bg-slate-50 group-hover:bg-slate-100/60 transition-colors">
               <img
                 className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                src={product.image}
+                src={product.image || fallbackLogo}
                 alt={product.name}
                 onError={(e) => {
-                  e.currentTarget.src = `${import.meta.env.BASE_URL}digikala-logo.svg`;
+                  e.currentTarget.src = fallbackLogo;
                 }}
               />
             </div>

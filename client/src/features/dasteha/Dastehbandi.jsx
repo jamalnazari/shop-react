@@ -20,7 +20,7 @@ const CATEGORIES = [
     icon: faMobileScreen,
     color: "from-purple-500 to-indigo-600",
     bgLight: "bg-purple-50 text-purple-600 border-purple-200",
-    image: "./mobile.jpg",
+    image: `${import.meta.env.BASE_URL}mobile.jpg`,
   },
   {
     slug: "laptop",
@@ -29,7 +29,7 @@ const CATEGORIES = [
     icon: faLaptop,
     color: "from-blue-500 to-cyan-600",
     bgLight: "bg-blue-50 text-blue-600 border-blue-200",
-    image: "./laptap.jpg",
+    image: `${import.meta.env.BASE_URL}laptap.jpg`,
   },
   {
     slug: "poushak",
@@ -38,7 +38,7 @@ const CATEGORIES = [
     icon: faShirt,
     color: "from-amber-500 to-orange-600",
     bgLight: "bg-amber-50 text-amber-600 border-amber-200",
-    image: "./pushak.png",
+    image: `${import.meta.env.BASE_URL}pushak.png`,
   },
   {
     slug: "cleener",
@@ -47,7 +47,7 @@ const CATEGORIES = [
     icon: faPumpSoap,
     color: "from-rose-500 to-pink-600",
     bgLight: "bg-rose-50 text-rose-600 border-rose-200",
-    image: "./clener.png",
+    image: `${import.meta.env.BASE_URL}clener.png`,
   },
   {
     slug: "super",
@@ -56,7 +56,7 @@ const CATEGORIES = [
     icon: faBasketShopping,
     color: "from-emerald-500 to-teal-600",
     bgLight: "bg-emerald-50 text-emerald-600 border-emerald-200",
-    image: "./super.png",
+    image: `${import.meta.env.BASE_URL}super.png`,
   },
   {
     slug: "home",
@@ -65,7 +65,7 @@ const CATEGORIES = [
     icon: faCouch,
     color: "from-sky-500 to-blue-600",
     bgLight: "bg-sky-50 text-sky-600 border-sky-200",
-    image: "./home.jpg",
+    image: `${import.meta.env.BASE_URL}home.jpg`,
   },
 ];
 
