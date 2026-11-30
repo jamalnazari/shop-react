@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "../../../context/AuthContext";
+import { userService } from "../../../api/userService";
 import { ROUTES } from "../../../constants/routes";
 import { validateLoginInput } from "../utils/loginValidator";
 import Button from "../../../shared/components/buttons/button";
@@ -12,6 +13,9 @@ function Login() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const redirectTarget = location.state?.from?.pathname || ROUTES.HOME;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -25,9 +29,15 @@ function Login() {
 
     try {
       setIsLoading(true);
-      login(inputValue);
-      navigate(ROUTES.HOME);
+      const trimmed = inputValue.trim();
+      login(trimmed);
+
+      if (validation.type === "phone") {
+        userService.registerOrGet(trimmed).catch(() => {});
+      }
+
       setInputValue("");
+      navigate(redirectTarget, { replace: true });
     } catch (err) {
       setError("خطا در ورود. لطفاً دوباره تلاش کنید");
       console.error("Login error:", err);
@@ -38,14 +48,16 @@ function Login() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="w-full w-full lg:w-[500px] bg-white rounded-xl shadow-lg p-6 md:p-8">
+      <div className="w-full lg:w-[500px] bg-white rounded-xl shadow-lg p-6 md:p-8">
         {/* لوگو */}
         <div className="flex justify-center mb-6">
-          <img
-            src="./digikala-logo.svg"
-            alt="دیجی‌کالا"
-            className="h-8"
-          />
+          <Link to={ROUTES.HOME}>
+            <img
+              src={`${import.meta.env.BASE_URL}digikala-logo.svg`}
+              alt="دیجی‌کالا"
+              className="h-8"
+            />
+          </Link>
         </div>
 
         {/* عنوان */}
@@ -89,18 +101,20 @@ function Login() {
           </Button>
         </form>
 
-        {/* شرایط و قوانین */}
-        <p className="text-center text-xs text-gray-400 mt-6">
-          ورود شما به معنای پذیرش{" "}
-          <a href="#" className="text-red-600 hover:underline">
-            شرایط دیجی‌کالا
-          </a>{" "}
-          و{" "}
-          <a href="#" className="text-red-600 hover:underline">
-            قوانین حریم خصوصی
-          </a>{" "}
-          است
-        </p>
+        {/* بازگشت و شرایط */}
+        <div className="mt-6 text-center space-y-3">
+          <p className="text-xs text-gray-400">
+            ورود شما به معنای پذیرش{" "}
+            <span className="text-red-600">شرایط دیجی‌کالا</span> و{" "}
+            <span className="text-red-600">قوانین حریم خصوصی</span> است
+          </p>
+          <Link
+            to={ROUTES.HOME}
+            className="inline-block text-xs font-medium text-slate-500 hover:text-red-600 transition-colors"
+          >
+            بازگشت به صفحه اصلی فروشگاه
+          </Link>
+        </div>
       </div>
     </div>
   );

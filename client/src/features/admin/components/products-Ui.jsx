@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -12,10 +12,10 @@ import {
   faXmark,
   faCheck,
   faLayerGroup,
-  faArrowUpRightFromSquare,
   faRotateRight,
 } from "@fortawesome/free-solid-svg-icons";
 import { productService } from "../../../api/productService";
+import { useProducts } from "../../../context/ProductsContext";
 import Button from "../../../shared/components/buttons/button";
 import Input from "../../../shared/components/input";
 import { ROUTES } from "../../../constants/routes";
@@ -24,10 +24,13 @@ const CATEGORY_COLORS = {
   mobile: "bg-purple-50 text-purple-700 border-purple-200",
   laptop: "bg-blue-50 text-blue-700 border-blue-200",
   poushak: "bg-amber-50 text-amber-700 border-amber-200",
+  super: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  cleener: "bg-rose-50 text-rose-700 border-rose-200",
   default: "bg-slate-100 text-slate-700 border-slate-200",
 };
 
 export default function ProductUi() {
+  const { refetch: refetchStoreProducts } = useProducts();
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
@@ -45,8 +48,15 @@ export default function ProductUi() {
     image: "",
   });
 
+  const showNotification = useCallback((message, type = "success") => {
+    setNotification({ message, type });
+    setTimeout(() => {
+      setNotification(null);
+    }, 3500);
+  }, []);
+
   // دریافت اطلاعات محصولات
-  const fetchProducts = async () => {
+  const fetchProducts = useCallback(async () => {
     try {
       setIsLoading(true);
       const res = await productService.getAll();
@@ -57,18 +67,11 @@ export default function ProductUi() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [showNotification]);
 
   useEffect(() => {
     fetchProducts();
-  }, []);
-
-  const showNotification = (message, type = "success") => {
-    setNotification({ message, type });
-    setTimeout(() => {
-      setNotification(null);
-    }, 3500);
-  };
+  }, [fetchProducts]);
 
   const handleChange = (e) => {
     setNewProduct({
@@ -88,20 +91,17 @@ export default function ProductUi() {
 
     try {
       setIsSubmitting(true);
-      const imageUrl = newProduct.image.startsWith("http")
-        ? newProduct.image
-        : `${import.meta.env.VITE_API_URL || "http://localhost:3001"}/${newProduct.category}/${newProduct.image || "default"}.png`;
-
       const payload = {
         name: newProduct.name.trim(),
         price: Number(newProduct.price),
         description: newProduct.description.trim(),
         category: newProduct.category,
-        image: imageUrl,
+        image: newProduct.image.trim(),
       };
 
       const created = await productService.create(payload);
       setProducts((prev) => [created, ...prev]);
+      refetchStoreProducts();
       setNewProduct({
         name: "",
         price: "",
@@ -125,6 +125,7 @@ export default function ProductUi() {
       try {
         await productService.delete(id);
         setProducts((prev) => prev.filter((p) => p.id !== id));
+        refetchStoreProducts();
         showNotification("محصول مورد نظر حذف گردید", "success");
       } catch (err) {
         console.error("خطا در حذف محصول:", err);
@@ -375,6 +376,8 @@ export default function ProductUi() {
                     <option value="mobile">موبایل (mobile)</option>
                     <option value="laptop">لپ‌تاپ (laptop)</option>
                     <option value="poushak">پوشاک (poushak)</option>
+                    <option value="super">سوپرمارکت (super)</option>
+                    <option value="cleener">آرایشی و بهداشتی (cleener)</option>
                     <option value="digital">لوازم دیجیتال (digital)</option>
                     <option value="other">متفرقه (other)</option>
                   </select>
@@ -486,7 +489,7 @@ export default function ProductUi() {
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="h-14 w-14 overflow-hidden rounded-xl border border-slate-200 bg-white p-1 flex items-center justify-center">
                           <img
-                            src={product.image}
+                            src={product.image || `${import.meta.env.BASE_URL}digikala-logo.svg`}
                             alt={product.name}
                             onError={(e) => {
                               e.currentTarget.src = `${import.meta.env.BASE_URL}digikala-logo.svg`;
@@ -526,7 +529,7 @@ export default function ProductUi() {
                         <div className="flex items-center justify-center gap-2">
                           {/* لینک مشاهده در فروشگاه */}
                           <Link
-                            to={`/shop-react/product/${product.id}`}
+                            to={ROUTES.PRODUCT(product.id)}
                             title="مشاهده در سایت"
                             className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors"
                           >

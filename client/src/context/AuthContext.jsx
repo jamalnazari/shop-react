@@ -9,7 +9,7 @@ import {
 
 const AUTH_STORAGE_KEY = "user";
 
-const AuthContext = createContext(null);
+export const AuthContext = createContext(null);
 
 function readStoredUser() {
   try {

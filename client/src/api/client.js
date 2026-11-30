@@ -1,7 +1,17 @@
 import axios from "axios";
 
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "/api" : "http://localhost:3001")
+).replace(/\/$/, "");
+
+export function resolveApiAssetUrl(url) {
+  if (!url || typeof url !== "string") return "";
+  return url.replace(/^https?:\/\/(localhost|127\.0\.0\.1):3001/, API_BASE_URL);
+}
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3001",
+  baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },

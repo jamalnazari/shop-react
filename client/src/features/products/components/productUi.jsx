@@ -24,6 +24,9 @@ const CATEGORY_NAMES = {
   mobile: "گوشی موبایل",
   laptop: "لپ‌تاپ و اولترابوک",
   poushak: "مد و پوشاک",
+  super: "سوپرمارکت",
+  cleener: "آرایشی و بهداشتی",
+  home: "خانه و آشپزخانه",
   digital: "کالای دیجیتال",
 };
 
@@ -117,7 +120,7 @@ export default function ProductUi({ data }) {
 
                 {/* تصویر با زوم هاور */}
                 <img
-                  src={data.image}
+                  src={data.image || `${import.meta.env.BASE_URL}digikala-logo.svg`}
                   alt={data.name}
                   onError={(e) => {
                     e.currentTarget.src = `${import.meta.env.BASE_URL}digikala-logo.svg`;
@@ -138,8 +141,11 @@ export default function ProductUi({ data }) {
                     }`}
                   >
                     <img
-                      src={data.image}
+                      src={data.image || `${import.meta.env.BASE_URL}digikala-logo.svg`}
                       alt=""
+                      onError={(e) => {
+                        e.currentTarget.src = `${import.meta.env.BASE_URL}digikala-logo.svg`;
+                      }}
                       className="h-full w-full object-contain"
                     />
                   </div>

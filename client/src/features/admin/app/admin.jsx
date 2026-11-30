@@ -4,8 +4,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBars,
   faStore,
-  faCircleCheck,
-  faBell,
 } from "@fortawesome/free-solid-svg-icons";
 import Asid from "../components/asid";
 import { ROUTES } from "../../../constants/routes";

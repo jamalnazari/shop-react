@@ -1,0 +1,21 @@
+{
+  "name": "shop-react-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "فروشگاه اینترنتی React 19 + Vite 7 + FastAPI",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/dev.mjs",
+    "dev:server": "node server/run.mjs",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "preview": "npm --prefix client run preview",
+    "lint": "npm --prefix client run lint",
+    "deploy": "npm --prefix client run deploy"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
